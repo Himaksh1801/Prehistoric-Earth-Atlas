@@ -1,0 +1,8 @@
+{
+  "name": "Remix Prehistoric Earth Atlas GitHub",
+  "description": "The Prehistoric Wonders of the World",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

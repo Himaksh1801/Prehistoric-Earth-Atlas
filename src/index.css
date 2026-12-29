@@ -1,0 +1,556 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: 'Playfair Display', 'Georgia', serif;
+  --font-display: 'Cinzel', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+}
+
+@layer base {
+  :root {
+    /* Clean Museum-Grade Light Mode Tokens */
+    --color-bg: #F8FAFC;
+    --color-surface: #FFFFFF;
+    --color-surface-hover: #F1F5F9;
+    --color-border: #CBD5E1;
+    --color-border-subtle: #E2E8F0;
+    --color-text-pri: #0F172A;
+    --color-text-sec: #334155;
+    --color-accent: #C2410C;
+    --color-accent-amber: #D97706;
+    --font-serif: 'Playfair Display', 'Georgia', serif;
+    --font-display: 'Cinzel', serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  }
+
+  html.dark {
+    /* High-Contrast WCAG 2.1 AAA Dark Museum Tokens */
+    color-scheme: dark;
+    --color-bg: #121417;
+    --color-surface: #1A1D20;
+    --color-surface-hover: #27272A;
+    --color-border: #3F3F46;
+    --color-border-subtle: #27272A;
+    --color-text-pri: #FFFFFF;
+    --color-text-sec: #E2E8F0;
+    --color-accent: #F59E0B;
+    --color-accent-amber: #FDE68A;
+  }
+
+  html, body, #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    position: relative;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg);
+    color: var(--color-text-pri);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.04em;
+  }
+
+  .font-editorial, .font-serif {
+    font-family: var(--font-serif);
+  }
+
+  .font-handwriting {
+    font-family: 'Gaegu', cursive;
+  }
+
+  .font-rounded {
+    font-family: 'M PLUS Rounded 1c', 'Nunito', sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: 'Playfair Display', 'Georgia', serif !important;
+  }
+
+  .font-sans {
+    font-family: var(--font-sans) !important;
+  }
+}
+
+/* ==========================================================================
+   SHARED MUSEUM UTILITY COMPONENTS
+   ========================================================================== */
+.stat-card-luxury {
+  background-color: #18181B;
+  border: 1px solid #3F3F46;
+  border-radius: 0.75rem;
+  padding: 1.125rem 1.25rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.stat-card-luxury:hover {
+  border-color: #F59E0B;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+.badge-luxury {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background-color: rgba(245, 158, 11, 0.18);
+  color: #FDE68A;
+  border: 1px solid rgba(245, 158, 11, 0.55);
+}
+
+/* ==========================================================================
+   WCAG 2.1 AAA DARK MODE HIGH-CONTRAST OVERRIDES
+   (Zero Dark Text on Dark Surfaces — >= 7:1 Contrast Ratio)
+   ========================================================================== */
+html.dark {
+  body {
+    background-color: #121417 !important;
+    color: #FFFFFF !important;
+  }
+
+  /* Headings & Primary Ink */
+  .text-\[\#F2E7D5\],
+  h1:not(.bg-clip-text),
+  h2:not(.bg-clip-text),
+  h3:not(.bg-clip-text) {
+    color: #FFFFFF !important;
+  }
+
+  /* Guard against any accidental dark-slate / dark-blue tokens inside dark surfaces */
+  .text-slate-800,
+  .text-slate-900,
+  .text-blue-900,
+  .text-\[\#0F172A\],
+  .text-\[\#1E293B\],
+  .text-\[\#181825\] {
+    color: #FFFFFF !important;
+  }
+
+  /* Secondary Body & Subtext (#E2E8F0 / #E4E4E7 for >13:1 on dark cards) */
+  .text-\[\#A19B8F\],
+  .text-\[\#A19B8F\]\/70,
+  .text-\[\#A19B8F\]\/80,
+  .text-\[\#8E8B82\],
+  .text-\[\#6A6963\],
+  .text-\[\#6B6A63\],
+  .text-\[\#9a9486\] {
+    color: #E2E8F0 !important;
+  }
+
+  /* Luminous Gold / Amber Accents (#FBBF24 & #FDE68A) */
+  .text-\[\#C5A059\] {
+    color: #FBBF24 !important;
+  }
+
+  .text-\[\#DFBE7B\] {
+    color: #FDE68A !important;
+  }
+
+  /* Crisp Visible Borders on Dark Cards */
+  .border-\[\#2A2A2E\],
+  .border-\[\#232430\],
+  .border-\[\#2E3144\],
+  .border-\[\#2A2A38\],
+  .border-\[\#262838\],
+  .border-\[\#2D2E3C\],
+  .border-\[\#24242C\],
+  .border-\[\#282936\],
+  .border-\[\#222228\] {
+    border-color: #3F3F46 !important;
+  }
+
+  .border-\[\#C5A059\]\/60,
+  .border-\[\#C5A059\]\/50,
+  .border-\[\#C5A059\]\/40 {
+    border-color: rgba(245, 158, 11, 0.75) !important;
+  }
+
+  .border-\[\#C5A059\] {
+    border-color: #F59E0B !important;
+  }
+
+  /* Harmonized Museum Stone Card Surfaces */
+  .bg-\[\#151518\],
+  .bg-\[\#121216\],
+  .bg-\[\#1E1E24\],
+  .bg-\[\#1A1A1E\],
+  .bg-\[\#1A1C29\],
+  .bg-\[\#13141E\],
+  .bg-\[\#181822\] {
+    background-color: #1A1D20 !important;
+    border-color: #3F3F46 !important;
+  }
+
+  .museum-card, .luxury-card {
+    background-color: #1A1D20 !important;
+    border: 1px solid #3F3F46 !important;
+  }
+
+  .museum-card:hover, .luxury-card:hover {
+    border-color: #F59E0B !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(245, 158, 11, 0.45) !important;
+  }
+}
+
+/* ==========================================================================
+   MUSEUM-GRADE LIGHT MODE SPECIFICATIONS
+   (All dark surface hexes excluded from .always-dark-surface so photos,
+    3D globes, and HUDs NEVER suffer dark-text-on-dark-background!)
+   ========================================================================== */
+html.light,
+html:not(.dark) {
+  color-scheme: light;
+
+  body {
+    background-color: #F8FAFC !important;
+    color: #0F172A !important;
+  }
+
+  /* Structural Viewport Overrides (outside always-dark-surface) */
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#07080A\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#07090E\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#070b14\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#09090C\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#09090D\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#0A0A0B\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#0A0A0C\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#0C0D12\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#0D0D10\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#0d0d12\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#0D0E14\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#0E0E11\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#0E0E12\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#0F1016\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#121417\] {
+    background-color: #F8FAFC !important;
+  }
+
+  /* Card Surfaces, Panels, and Modals (outside always-dark-surface) */
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#101014\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#101117\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#121216\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#121216\]\/98,
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#13141E\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#141418\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#151518\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#151518\]\/90,
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#151518\]\/95,
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#15151A\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#15161E\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#151620\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#16161D\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#171415\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#18181B\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#18181C\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#18181E\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#181820\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#181822\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#181922\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#191A24\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#1A1215\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#1A1A1E\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#1A1A20\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#1A1A22\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#1A1A24\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#1A1B28\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#1A1C29\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#1A1D20\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#1B1D26\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#1C1C22\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#1C1D26\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#1E1E24\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#1E1E26\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#1E1E28\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#1E1F2A\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#1E202B\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#202028\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#24242C\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#27272A\] {
+    background-color: #FFFFFF !important;
+    box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  }
+
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).stat-card-luxury {
+    background-color: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  }
+
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).badge-luxury {
+    background-color: rgba(194, 65, 12, 0.1) !important;
+    color: #9A3412 !important;
+    border-color: rgba(194, 65, 12, 0.35) !important;
+  }
+
+  /* Light Mode Ink Typography (NEVER applied inside .always-dark-surface) */
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).text-\[\#F2E7D5\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).text-\[\#FFFFFF\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).text-white:not(.bg-\[\#C5A059\]):not(.bg-\[\#F59E0B\]):not(.bg-emerald-600):not(.bg-\[\#C2410C\]):not(.bg-orange-700) {
+    color: #0F172A !important;
+  }
+
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).text-\[\#A19B8F\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).text-\[\#E2E8F0\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).text-\[\#E4E4E7\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).text-\[\#CBD5E1\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).text-\[\#D1D5DB\] {
+    color: #334155 !important;
+  }
+
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).text-\[\#C5A059\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).text-\[\#F59E0B\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).text-\[\#FBBF24\] {
+    color: #C2410C !important;
+  }
+
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).text-\[\#DFBE7B\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).text-\[\#FDE68A\] {
+    color: #B45309 !important;
+  }
+
+  /* Subtle Crisp Slate Border Lines */
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).border-\[\#2A2A2E\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).border-\[\#232430\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).border-\[\#2E3144\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).border-\[\#2A2A38\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).border-\[\#262838\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).border-\[\#2D2E3C\],
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).border-\[\#3F3F46\] {
+    border-color: #CBD5E1 !important;
+  }
+
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).border-\[\#C5A059\]\/60,
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).border-\[\#C5A059\]\/50,
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).border-\[\#C5A059\]\/40 {
+    border-color: rgba(194, 65, 12, 0.45) !important;
+  }
+
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).border-\[\#C5A059\] {
+    border-color: #C2410C !important;
+  }
+
+  /* Active Accent Badges & Solid Buttons */
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#C5A059\] {
+    background-color: #C2410C !important;
+    color: #FFFFFF !important;
+  }
+
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#C5A059\]\/10,
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#C5A059\]\/15,
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#C5A059\]\/20,
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)).bg-\[\#C5A059\]\/25 {
+    background-color: rgba(194, 65, 12, 0.1) !important;
+  }
+
+  /* Header & Navigation Bar in Light Mode */
+  #main-navigation {
+    background-color: rgba(255, 255, 255, 0.96) !important;
+    border-bottom-color: #CBD5E1 !important;
+    box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05) !important;
+  }
+
+  /* Footer in Light Mode */
+  #main-footer {
+    background-color: #F1F5F9 !important;
+    border-top-color: #CBD5E1 !important;
+    color: #334155 !important;
+  }
+
+  /* Museum Cards */
+  .museum-card, .luxury-card {
+    background-color: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: 0 4px 14px 0 rgba(15, 23, 42, 0.06);
+  }
+
+  .museum-card:hover, .luxury-card:hover {
+    background-color: #F8FAFC !important;
+    border-color: #C2410C !important;
+    box-shadow: 0 16px 32px -8px rgba(15, 23, 42, 0.15), 0 0 1px 1px rgba(194, 65, 12, 0.25) !important;
+  }
+
+  /* Input fields & Dropdowns (outside always-dark-surface) */
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)) input,
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)) select,
+  :where(:not(.always-dark-surface):not(.always-dark-surface *)) textarea {
+    background-color: #F8FAFC !important;
+    color: #0F172A !important;
+    border-color: #CBD5E1 !important;
+  }
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* Subtle dark luxury portrait vignette */
+.dino-portrait-bg {
+  background: radial-gradient(circle at center, #1E1E24 0%, #0A0A0B 100%);
+  border: 1px solid #3F3F46;
+}
+
+html.light .dino-portrait-bg {
+  background: radial-gradient(circle at center, #FFFFFF 0%, #F1F5F9 100%);
+  border: 1px solid #CBD5E1;
+}
+
+/* Radar Pulse Animations */
+@keyframes fossilRadarPulse {
+  0% {
+    r: 6px;
+    opacity: 0.9;
+    stroke-width: 2px;
+  }
+  50% {
+    r: 16px;
+    opacity: 0.35;
+    stroke-width: 1.5px;
+  }
+  100% {
+    r: 24px;
+    opacity: 0;
+    stroke-width: 0.5px;
+  }
+}
+
+.animate-radar-pulse {
+  animation: fossilRadarPulse 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   DINOSAUR ATLAS 3D MAPBOX GLOBE CONTROLS
+   ========================================================================== */
+#dinosaur-atlas-globe-app .mapboxgl-ctrl-top-left {
+  top: 84px !important;
+  left: 12px !important;
+}
+
+@media (min-width: 640px) {
+  #dinosaur-atlas-globe-app .mapboxgl-ctrl-top-left {
+    top: 88px !important;
+    left: 20px !important;
+  }
+}
+
+#dinosaur-atlas-globe-app .mapboxgl-ctrl-group {
+  background: rgba(18, 20, 23, 0.9) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 0.75rem !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55) !important;
+  overflow: hidden;
+}
+
+#dinosaur-atlas-globe-app .mapboxgl-ctrl-group button + button {
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+#dinosaur-atlas-globe-app .mapboxgl-ctrl-group button:hover {
+  background-color: rgba(245, 158, 11, 0.22) !important;
+}
+
+#dinosaur-atlas-globe-app .mapboxgl-ctrl-icon {
+  filter: invert(1) brightness(1.1);
+}
+
+#dinosaur-atlas-globe-app .mapboxgl-ctrl-bottom-left,
+#dinosaur-atlas-globe-app .mapboxgl-ctrl-bottom-right {
+  bottom: 64px !important;
+}
+
+#dinosaur-atlas-globe-app .mapboxgl-ctrl-logo,
+#dinosaur-atlas-globe-app .mapboxgl-ctrl-attrib,
+#dinosaur-atlas-globe-app .mapbox-improve-map {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* ==========================================================================
+   SETTINGS TAB ACCESSIBILITY: HIGH-CONTRAST MODE & REDUCED MOTION
+   ========================================================================== */
+html.high-contrast.dark body {
+  background-color: #050608 !important;
+  color: #FFFFFF !important;
+}
+
+html.high-contrast.dark .bg-\[\#151518\],
+html.high-contrast.dark .bg-\[\#1A1D20\],
+html.high-contrast.dark .bg-\[\#1E1E24\],
+html.high-contrast.dark .stat-card-luxury,
+html.high-contrast.dark .museum-card {
+  background-color: #090A0D !important;
+  border-color: #FBBF24 !important;
+  border-width: 1.5px !important;
+}
+
+html.high-contrast.dark .text-\[\#A19B8F\],
+html.high-contrast.dark .text-slate-300,
+html.high-contrast.dark .text-slate-400 {
+  color: #FFFFFF !important;
+}
+
+html.high-contrast:not(.dark) .bg-\[\#FFFFFF\],
+html.high-contrast:not(.dark) .stat-card-luxury,
+html.high-contrast:not(.dark) .museum-card {
+  border-color: #0F172A !important;
+  border-width: 1.5px !important;
+}
+
+html.high-contrast:not(.dark) .text-slate-600,
+html.high-contrast:not(.dark) .text-slate-700,
+html.high-contrast:not(.dark) .text-\[\#334155\] {
+  color: #020617 !important;
+}
+
+html.high-contrast #dinosaur-atlas-globe-app .dinosaur-atlas-marker span {
+  border-width: 2px !important;
+}
+
+html.high-contrast #atlas-encyclopedia-sidebar,
+html.high-contrast #atlas-map-legends,
+html.high-contrast #atlas-timeline-bar,
+html.high-contrast #atlas-floating-species-card,
+html.high-contrast #atlas-3d-settings-panel {
+  background-color: #090A0D !important;
+  border-color: #FBBF24 !important;
+}
+
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+
